@@ -52,6 +52,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-charcoal/10 bg-ivory/90 backdrop-blur-md">
+      <p className="border-b border-charcoal/10 py-2 text-center text-xs tracking-[0.28em] text-stone">
+        OPENING SPRING 2027
+      </p>
       <div className="page-shell">
         <div className="flex items-center justify-between gap-4 py-3 md:py-4">
           <Link href="/" className="shrink-0 py-1">

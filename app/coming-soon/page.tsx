@@ -15,9 +15,11 @@ export default async function ComingSoonPage({
   const params = await searchParams;
 
   return (
-    <div className="flex min-h-dvh flex-col items-center bg-ivory px-6 py-16">
-      <p className="text-xs tracking-[0.28em] text-stone">OPENING SPRING 2027</p>
-      <div className="lockup mt-8">
+    <div className="flex min-h-dvh flex-col items-center bg-ivory px-6 pb-16 pt-24">
+      <p className="fixed inset-x-0 top-0 z-40 border-b border-charcoal/10 bg-ivory/95 py-2 text-center text-xs tracking-[0.28em] text-stone backdrop-blur-md">
+        OPENING SPRING 2027
+      </p>
+      <div className="lockup">
         <div className="logo-mark">
           <img
             src="/bes-logo.png"
