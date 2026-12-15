@@ -194,6 +194,53 @@ a,
   animation: ignite-arrive 0.6s ease 1.15s both;
 }
 
+.signup-tilt {
+  transform-origin: center;
+  animation: signup-tilt 1.15s ease-in-out 2.15s forwards;
+}
+
+.signup-wink {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: signup-wink 1.15s ease-in-out 2.15s forwards;
+}
+
+.signup-wink-line {
+  fill: none;
+  stroke: #fb5b04;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: signup-wink-line 1.15s ease-in-out 2.15s forwards;
+}
+
+.signup-sparks {
+  --spark-aim: -35deg;
+}
+
+.signup-spark {
+  fill: none;
+  stroke: #fb5b04;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: signup-spark 1.15s ease-out 2.15s forwards;
+}
+
+.signup-spark-a {
+  --spark-tilt: 0deg;
+}
+
+.signup-spark-b {
+  --spark-tilt: 45deg;
+}
+
+.signup-spark-c {
+  --spark-tilt: 90deg;
+}
+
 @keyframes signup-draw {
   to {
     stroke-dashoffset: 0;
@@ -220,6 +267,77 @@ a,
   }
 }
 
+@keyframes signup-tilt {
+  0%,
+  12% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 1);
+  }
+  40%,
+  58% {
+    transform: rotate(18deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes signup-wink {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  12% {
+    transform: scale(1.08);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.7, 1);
+  }
+  36% {
+    transform: scaleY(0.08);
+    opacity: 1;
+  }
+  42%,
+  58% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes signup-wink-line {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  42%,
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes signup-spark {
+  0%,
+  40% {
+    opacity: 0;
+    transform: rotate(calc(var(--spark-aim) - 18deg + var(--spark-tilt))) translateX(0);
+  }
+  47% {
+    opacity: 1;
+    transform: rotate(calc(var(--spark-aim) - 18deg + var(--spark-tilt))) translateX(1px);
+  }
+  64%,
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--spark-aim) - 18deg + var(--spark-tilt))) translateX(6px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logo-mark,
   .ignite-line,
@@ -228,7 +346,11 @@ a,
   .signup-bridge,
   .signup-fill,
   .signup-glint,
-  .signup-note {
+  .signup-note,
+  .signup-tilt,
+  .signup-wink,
+  .signup-wink-line,
+  .signup-spark {
     animation: none;
   }
 
@@ -241,7 +363,14 @@ a,
     opacity: 1;
   }
 
-  .signup-glint {
+  .signup-glint,
+  .signup-wink-line,
+  .signup-spark {
     opacity: 0;
+  }
+
+  .signup-tilt,
+  .signup-wink {
+    transform: none;
   }
 }

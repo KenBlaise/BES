@@ -1,12 +1,30 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { CSSProperties, FormEvent, useEffect, useRef, useState } from "react";
 
 export function NotifyForm({ initialDone = false }: { initialDone?: boolean }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "pending" | "done" | "error">(
     initialDone ? "done" : "idle",
   );
+  const [sparkAim, setSparkAim] = useState(-35);
+  const doneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status !== "done") return;
+    const svg = doneRef.current?.querySelector("svg");
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const radians = (18 * Math.PI) / 180;
+    const localX = (60 * rect.width) / 132;
+    const localY = (-11 * rect.width) / 132;
+    const tipX = centerX + localX * Math.cos(radians) - localY * Math.sin(radians);
+    const tipY = centerY + localX * Math.sin(radians) + localY * Math.cos(radians);
+    const aim = Math.atan2(-tipY, window.innerWidth - tipX) * (180 / Math.PI);
+    setSparkAim(Math.round(aim * 10) / 10);
+  }, [status]);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,8 +43,8 @@ export function NotifyForm({ initialDone = false }: { initialDone?: boolean }) {
 
   if (status === "done") {
     return (
-      <div className="mt-6 flex flex-col items-center">
-        <svg viewBox="0 0 132 58" className="signup-glass" aria-hidden="true">
+      <div className="mt-6 flex flex-col items-center" ref={doneRef}>
+        <svg viewBox="0 0 132 58" className="signup-glass signup-tilt" aria-hidden="true">
           <defs>
             <clipPath id="signup-lens-clip">
               <path d="M8 16H50C58 16 60 24 58 32C54 48 34 52 20 48C6 44 4 28 8 16Z" />
@@ -34,17 +52,29 @@ export function NotifyForm({ initialDone = false }: { initialDone?: boolean }) {
             </clipPath>
           </defs>
           <path className="signup-fill" d="M8 16H50C58 16 60 24 58 32C54 48 34 52 20 48C6 44 4 28 8 16Z" />
-          <path className="signup-fill" d="M124 16H82C74 16 72 24 74 32C78 48 98 52 112 48C126 44 128 28 124 16Z" />
           <path
             className="signup-rim signup-rim-left"
             d="M8 16H50C58 16 60 24 58 32C54 48 34 52 20 48C6 44 4 28 8 16Z"
             pathLength="1"
           />
-          <path
-            className="signup-rim signup-rim-right"
-            d="M124 16H82C74 16 72 24 74 32C78 48 98 52 112 48C126 44 128 28 124 16Z"
-            pathLength="1"
-          />
+          <g className="signup-wink">
+            <path className="signup-fill" d="M124 16H82C74 16 72 24 74 32C78 48 98 52 112 48C126 44 128 28 124 16Z" />
+            <path
+              className="signup-rim signup-rim-right"
+              d="M124 16H82C74 16 72 24 74 32C78 48 98 52 112 48C126 44 128 28 124 16Z"
+              pathLength="1"
+            />
+          </g>
+          <path className="signup-wink-line" d="M74 18Q100 12 126 18" />
+          <g
+            className="signup-sparks"
+            transform="translate(126 18)"
+            style={{ "--spark-aim": `${sparkAim}deg` } as CSSProperties}
+          >
+            <path className="signup-spark signup-spark-a" d="M4 0Q9 -2 14 0" />
+            <path className="signup-spark signup-spark-b" d="M4 0Q9 -2 14 0" />
+            <path className="signup-spark signup-spark-c" d="M4 0Q9 -2 14 0" />
+          </g>
           <path className="signup-bridge" d="M56 24Q66 14 76 24" pathLength="1" />
           <g clipPath="url(#signup-lens-clip)">
             <rect className="signup-glint" x="-4" y="-36" width="16" height="130" />
