@@ -1,11 +1,11 @@
 import { CollectionSection } from "@/components/frames/CollectionSection";
+import { featuredFrames } from "@/lib/catalog";
 import { PLACEHOLDER } from "@/mock/images";
-import { getStudioEdit } from "@/mock/frames";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function HomePage() {
-  const studioEdit = getStudioEdit();
+  const studioEdit = featuredFrames();
 
   return (
     <>
@@ -19,6 +19,17 @@ export default function HomePage() {
           sizes="100vw"
           className="object-cover"
         />
+        <video
+          className="hero-video absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/splash.jpg"
+          aria-hidden="true"
+        >
+          <source src="/video/hero.mp4" type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-ink/30" />
         <div className="page-shell relative flex min-h-[70vh] flex-col justify-end pb-12 pt-24 md:min-h-[78vh] md:pb-16">
           <p className="text-xs tracking-[0.28em] text-cream">BLAZE EYEWEAR STUDIO</p>
@@ -46,8 +57,8 @@ export default function HomePage() {
       </section>
 
       <CollectionSection
-        title="The Studio Edit"
-        intro="A considered edit of frames we love right now — ready to try at Blaze."
+        title="Frames we love"
+        intro="A short edit from the brands we carry — ready to try at Blaze."
         frames={studioEdit}
       />
 
@@ -86,7 +97,7 @@ export default function HomePage() {
           {[
             ["Independent eyewear", "A locally owned studio, not a chain. Every frame is chosen with intention."],
             ["Personal styling", "We start with how you want to feel — then find the frames that belong to you."],
-            ["Premium frames", "Pieces built to last, from houses we trust and collections we design."],
+            ["Premium frames", "Pieces built to last, from brands we trust and collections we design."],
             ["Expert fitting", "Comfort is not an afterthought. Precision fitting is part of the Blaze visit."],
             ["Modern optical experience", "Technology that stays behind the scenes so you can stay with the style."],
             ["Local service", "Snellville, Georgia. Adjustments, repairs, and a team that knows your name."],

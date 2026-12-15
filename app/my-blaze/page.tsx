@@ -8,7 +8,7 @@ import { StyleProfileCard } from "@/components/myblaze/StyleProfileCard";
 import { OrderStatusTimeline } from "@/components/orders/OrderStatusTimeline";
 import { useBlaze } from "@/lib/store/BlazeProvider";
 import { usePrototypeState } from "@/lib/store/usePrototypeState";
-import { formatMoney } from "@/lib/utils";
+import { getCatalogFrameById } from "@/lib/catalog";
 import { getFrameById } from "@/mock/frames";
 import Link from "next/link";
 
@@ -25,10 +25,11 @@ function Dashboard() {
   const proto = usePrototypeState();
   if (!account) return null;
 
-  const saved = account.savedFrameIds.map(getFrameById).filter(Boolean);
-  const recent = account.recentlyViewedFrameIds.map(getFrameById).filter(Boolean);
+  const frameById = (id: string) => getCatalogFrameById(id) ?? getFrameById(id);
+  const saved = account.savedFrameIds.map(frameById).filter(Boolean);
+  const recent = account.recentlyViewedFrameIds.map(frameById).filter(Boolean);
   const picks = (account.styleProfile?.recommendedFrameIds ?? [])
-    .map(getFrameById)
+    .map(frameById)
     .filter(Boolean);
   const orders = isConnectedCustomer
     ? proto.orders.filter((item) => item.blazeCustomerId === customer?.blazeCustomerId)
@@ -137,7 +138,7 @@ function Dashboard() {
               Next appointment
             </Link>
             <Link href="/my-blaze/receipts" className="bg-cream px-5 py-6">
-              Recent purchases · {current ? formatMoney(current.estimatedCustomerResponsibility) : ""}
+              Recent purchases
             </Link>
           </section>
         )}

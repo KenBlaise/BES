@@ -7,11 +7,11 @@ import { useState } from "react";
 
 const NAV = [
   { href: "/eyewear", label: "Eyewear" },
+  { href: "/brands", label: "Brands" },
   { href: "/find-your-blaze", label: "Find Your Blaze" },
   { href: "/lenses-services", label: "Lenses & Services" },
   { href: "/our-story", label: "Our Story" },
   { href: "/visit", label: "Visit Blaze" },
-  { href: "/workback", label: "Workback" },
 ];
 
 function NavLinks({
@@ -102,6 +102,24 @@ export function SiteHeader() {
         >
           <NavLinks pathname={pathname} compact />
         </nav>
+        <form action="/eyewear" className="flex gap-2 pb-4">
+          <label htmlFor="site-search" className="sr-only">
+            Search frames and brands
+          </label>
+          <input
+            id="site-search"
+            name="q"
+            type="search"
+            placeholder="Search frames and brands"
+            className="min-w-0 flex-1 border border-charcoal/15 bg-ivory px-4 py-3 text-sm outline-none placeholder:text-stone focus:border-ink"
+          />
+          <button
+            type="submit"
+            className="min-h-11 bg-ink px-4 text-xs tracking-[0.16em] text-ivory"
+          >
+            Search
+          </button>
+        </form>
       </div>
 
       {open ? (

@@ -22,7 +22,7 @@ export function HeartButton({
       }}
       aria-pressed={saved}
       aria-label={saved ? "Remove from My Blaze" : "Save to My Blaze"}
-      className={`flex h-11 w-11 items-center justify-center rounded-full bg-ivory/90 text-xl leading-none md:h-12 md:w-12 ${className}`}
+      className={`flex h-11 w-11 items-center justify-center rounded-full bg-ink text-xl leading-none text-ivory md:h-12 md:w-12 ${className}`}
     >
       {saved ? "♥" : "♡"}
     </button>

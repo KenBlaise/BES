@@ -341,6 +341,10 @@ a,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+
   .logo-mark,
   .ignite-line,
   .logo-shimmer::after,

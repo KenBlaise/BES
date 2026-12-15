@@ -5,7 +5,6 @@ import { MyBlazeHeader } from "@/components/myblaze/MyBlazeHeader";
 import { OrderStatusTimeline } from "@/components/orders/OrderStatusTimeline";
 import { useBlaze } from "@/lib/store/BlazeProvider";
 import { usePrototypeState } from "@/lib/store/usePrototypeState";
-import { formatMoney } from "@/lib/utils";
 import { useParams } from "next/navigation";
 
 export default function OrderDetailPage() {
@@ -61,8 +60,6 @@ function Content() {
               Verified by Blaze: September 27, 2026
               <br />
               Applied to: Order #{order.orderId}
-              <br />
-              Benefit applied: {formatMoney(order.estimatedBenefit)}
             </p>
           </section>
         ) : null}

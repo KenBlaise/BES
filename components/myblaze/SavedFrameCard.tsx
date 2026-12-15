@@ -1,5 +1,4 @@
-import type { Frame } from "@/lib/types";
-import { availabilityLabel, formatMoney } from "@/lib/utils";
+import { availabilityLabel } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -7,7 +6,15 @@ export function SavedFrameCard({
   frame,
   onRemove,
 }: {
-  frame: Frame;
+  frame: {
+    id: string;
+    slug: string;
+    brand: string;
+    model: string;
+    color: string;
+    image: string;
+    availability?: string;
+  };
   onRemove?: () => void;
 }) {
   return (
@@ -20,8 +27,9 @@ export function SavedFrameCard({
         <h3 className="mt-1 text-xl">
           {frame.model} · {frame.color}
         </h3>
-        <p className="mt-1">{formatMoney(frame.price)}</p>
-        <p className="text-sm text-wood">{availabilityLabel(frame.availability)}</p>
+        {frame.availability ? (
+          <p className="mt-1 text-sm text-wood">{availabilityLabel(frame.availability)}</p>
+        ) : null}
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
           <Link href={`/eyewear/${frame.slug}`} className="underline">
             View frame

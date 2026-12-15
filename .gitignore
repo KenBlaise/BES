@@ -46,3 +46,9 @@ next-env.d.ts
 
 # coming-soon email signups
 /data/notify-signups.json
+
+# BES Image Matcher local environment, cache, and downloads
+/image-matcher/.venv/
+/image-matcher/cache/
+/image-matcher/downloads/
+/image-matcher/samples/

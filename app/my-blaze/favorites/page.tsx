@@ -4,6 +4,7 @@ import { MyBlazeHeader } from "@/components/myblaze/MyBlazeHeader";
 import { RequireAccount } from "@/components/myblaze/RequireAccount";
 import { SavedFrameCard } from "@/components/myblaze/SavedFrameCard";
 import { useBlaze } from "@/lib/store/BlazeProvider";
+import { getCatalogFrameById } from "@/lib/catalog";
 import { getFrameById } from "@/mock/frames";
 import Link from "next/link";
 
@@ -17,7 +18,10 @@ export default function FavoritesPage() {
 
 function Content() {
   const { account, removeFrame } = useBlaze();
-  const saved = account?.savedFrameIds.map(getFrameById).filter(Boolean) ?? [];
+  const saved =
+    account?.savedFrameIds
+      .map((id) => getCatalogFrameById(id) ?? getFrameById(id))
+      .filter((frame) => frame != null) ?? [];
 
   return (
     <>

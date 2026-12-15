@@ -2,15 +2,14 @@
 
 import { FrameCard } from "@/components/frames/FrameCard";
 import {
-  BUDGET_OPTIONS,
   COLOR_OPTIONS,
   recommendFrames,
   SHAPE_OPTIONS,
   STYLE_OPTIONS,
 } from "@/lib/finder";
+import { catalog } from "@/lib/catalog";
 import { useBlaze } from "@/lib/store/BlazeProvider";
-import type { PriceRangeId, StylePreference, StyleProfile } from "@/lib/types";
-import { frames } from "@/mock/frames";
+import type { StylePreference, StyleProfile } from "@/lib/types";
 import { useMemo, useState } from "react";
 
 export default function FindYourBlazePage() {
@@ -21,16 +20,15 @@ export default function FindYourBlazePage() {
   );
   const [shapes, setShapes] = useState<string[]>(account?.styleProfile?.shapes ?? []);
   const [colors, setColors] = useState<string[]>(account?.styleProfile?.colors ?? []);
-  const [priceRange, setPriceRange] = useState<PriceRangeId | undefined>(
-    account?.styleProfile?.priceRange,
-  );
   const [saved, setSaved] = useState(false);
 
   const profile: StyleProfile = useMemo(
-    () => recommendFrames({ style, shapes, colors, priceRange }),
-    [colors, priceRange, shapes, style],
+    () => recommendFrames({ style, shapes, colors }),
+    [colors, shapes, style],
   );
-  const picks = frames.filter((frame) => profile.recommendedFrameIds.includes(frame.id));
+  const picks = profile.recommendedFrameIds
+    .map((id) => catalog.find((frame) => frame.id === id))
+    .filter((frame) => frame != null);
 
   function toggle(list: string[], id: string, setter: (next: string[]) => void) {
     setter(list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
@@ -120,29 +118,6 @@ export default function FindYourBlazePage() {
       ) : null}
 
       {step === 3 ? (
-        <section className="mt-12">
-          <h2 className="font-serif text-3xl">What’s your frame budget?</h2>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            {BUDGET_OPTIONS.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => {
-                  setPriceRange(option.id);
-                  setStep(4);
-                }}
-                className={`min-h-14 border px-5 text-left ${
-                  priceRange === option.id ? "border-ink bg-cream" : "border-charcoal/15"
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {step === 4 ? (
         <section className="mt-12">
           <h2 className="font-serif text-3xl">Your Blaze picks</h2>
           <p className="mt-3 text-stone">

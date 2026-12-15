@@ -1,5 +1,4 @@
-import { FrameCard } from "@/components/frames/FrameCard";
-import type { Frame } from "@/lib/types";
+import { FrameCard, type FrameCardFrame } from "@/components/frames/FrameCard";
 
 export function CollectionSection({
   title,
@@ -8,7 +7,7 @@ export function CollectionSection({
 }: {
   title: string;
   intro?: string;
-  frames: Frame[];
+  frames: FrameCardFrame[];
 }) {
   return (
     <section className="page-shell py-12 md:py-16">

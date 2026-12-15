@@ -5,6 +5,7 @@ import { MyBlazeHeader } from "@/components/myblaze/MyBlazeHeader";
 import { RequireAccount } from "@/components/myblaze/RequireAccount";
 import { StyleProfileCard } from "@/components/myblaze/StyleProfileCard";
 import { useBlaze } from "@/lib/store/BlazeProvider";
+import { getCatalogFrameById } from "@/lib/catalog";
 import { getFrameById } from "@/mock/frames";
 
 export default function StylePage() {
@@ -18,7 +19,7 @@ export default function StylePage() {
 function Content() {
   const { account } = useBlaze();
   const picks = (account?.styleProfile?.recommendedFrameIds ?? [])
-    .map(getFrameById)
+    .map((id) => getCatalogFrameById(id) ?? getFrameById(id))
     .filter(Boolean);
 
   return (
