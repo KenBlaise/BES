@@ -30,8 +30,8 @@ export function AdminGate({ initialError = false }: { initialError?: boolean }) 
   }
 
   return (
-    <section className="mt-16 w-full max-w-sm border-t border-charcoal/15 pt-8">
-      <p className="text-xs tracking-[0.22em] text-stone">ADMIN</p>
+    <section className="w-full max-w-sm">
+      <p className="text-xs tracking-[0.22em] text-stone">PREVIEW</p>
       <form className="mt-4" method="post" action="/api/access" onSubmit={onSubmit}>
         <label className="block text-sm text-charcoal" htmlFor="admin-password">
           Password

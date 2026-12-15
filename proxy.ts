@@ -14,7 +14,12 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (pathname === "/coming-soon" || pathname.startsWith("/api/access")) {
+  if (
+    pathname === "/coming-soon" ||
+    pathname === "/preview" ||
+    pathname.startsWith("/api/access") ||
+    pathname.startsWith("/api/notify")
+  ) {
     return NextResponse.next();
   }
 

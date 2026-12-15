@@ -43,3 +43,6 @@ next-env.d.ts
 # nested empty clone / workspace folder
 /BES/
 .vercel
+
+# coming-soon email signups
+/data/notify-signups.json

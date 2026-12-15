@@ -40,7 +40,7 @@ export async function POST(request: Request) {
 
   if (!passwordMatches(password)) {
     if (wantsJson) return NextResponse.json({ ok: false }, { status: 401 });
-    return redirect(request, "/coming-soon?error=1");
+    return redirect(request, "/preview?error=1");
   }
 
   const token = await accessToken();
