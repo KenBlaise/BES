@@ -16,9 +16,24 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://blazeeyewearstudio.com"),
   title: "Blaze Eyewear Studio — Ignite Your Style",
   description:
     "Independent eyewear studio in Snellville, GA. Premium frames, personal styling, and a modern optical experience.",
+  openGraph: {
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Blaze Eyewear Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og.jpg"],
+  },
 };
 
 export const viewport: Viewport = {

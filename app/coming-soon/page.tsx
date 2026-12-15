@@ -5,6 +5,18 @@ export const metadata: Metadata = {
   title: "Blaze Eyewear Studio — Coming Soon",
   description: "Blaze Eyewear Studio is opening in Snellville, GA.",
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Blaze Eyewear Studio — Coming Soon",
+    description: "Blaze Eyewear Studio is opening in Snellville, GA.",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Blaze Eyewear Studio",
+      },
+    ],
+  },
 };
 
 export default async function ComingSoonPage({
