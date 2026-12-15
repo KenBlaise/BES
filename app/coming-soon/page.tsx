@@ -24,8 +24,8 @@ export default async function ComingSoonPage({
           <img
             src="/bes-logo.png"
             alt="Blaze Eyewear Studio"
-            width={968}
-            height={508}
+            width={1024}
+            height={576}
             className="block h-36 w-auto sm:h-44"
           />
           <span className="logo-shimmer" aria-hidden="true" />

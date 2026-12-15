@@ -61,8 +61,8 @@ export function SiteHeader() {
             <img
               src="/bes-logo.png"
               alt="Blaze Eyewear Studio"
-              width={968}
-              height={508}
+              width={1024}
+              height={576}
               className="h-20 w-auto sm:h-28"
             />
           </Link>

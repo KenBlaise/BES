@@ -89,6 +89,8 @@ a,
   mask-image: url("/bes-logo.png");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   mask-mode: alpha;
@@ -97,17 +99,17 @@ a,
 .logo-shimmer::after {
   content: "";
   position: absolute;
-  top: -45%;
-  bottom: -45%;
+  top: -70%;
+  bottom: -70%;
   left: 0;
-  width: 28%;
+  width: 22%;
   background: linear-gradient(
     90deg,
     transparent,
     rgb(255 255 255 / 0.55),
     transparent
   );
-  transform: translateX(-180%) rotate(28deg);
+  transform: translateX(-220%) rotate(28deg);
   transform-origin: center;
   animation: logo-shimmer 18s ease-in-out 1.8s infinite;
 }
@@ -131,21 +133,21 @@ a,
 
 @keyframes logo-shimmer {
   0% {
-    transform: translateX(-220%) rotate(28deg);
+    transform: translateX(-280%) rotate(28deg);
   }
   16% {
-    transform: translateX(480%) rotate(28deg);
+    transform: translateX(560%) rotate(28deg);
   }
   16.01%,
   52% {
-    transform: translateX(-220%) rotate(28deg);
+    transform: translateX(-280%) rotate(28deg);
   }
   70% {
-    transform: translateX(480%) rotate(28deg);
+    transform: translateX(560%) rotate(28deg);
   }
   70.01%,
   100% {
-    transform: translateX(-220%) rotate(28deg);
+    transform: translateX(-280%) rotate(28deg);
   }
 }
 
