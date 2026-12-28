@@ -1,5 +1,6 @@
 import { PublicShell } from "@/components/public/PublicShell";
 import { BlazeProvider } from "@/lib/store/BlazeProvider";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import "./globals.css";
@@ -53,6 +54,7 @@ export default function RootLayout({
         <BlazeProvider>
           <PublicShell>{children}</PublicShell>
         </BlazeProvider>
+        <Analytics />
       </body>
     </html>
   );
